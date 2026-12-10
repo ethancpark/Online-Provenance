@@ -99,5 +99,14 @@
         "wiki_filename": "Flag of the Crow Tribe.svg"
       }
     ]
+  },
+  "Miccosukee Tribe of Indians of Florida": {
+    "assets": [
+      {
+        "asset_type": "seal",
+        "description": "Seal of the Miccosukee Tribe of Indians of Florida",
+        "wiki_filename": "Seal of the Miccosukee Tribe of Indians of Florida.svg"
+      }
+    ]
   }
 }
