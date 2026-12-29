@@ -42,8 +42,15 @@ export default function Dashboard({ tribes, selectedTribe, summary, matches, ses
     [matches, selectedMatchId],
   );
 
-  function handleTribeChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    router.push(`/dashboard?tribe=${encodeURIComponent(e.target.value)}`);
+  function handleTribeChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const tribeName = e.target.value.trim();
+    const matchingTribe = sortedTribes.find(
+      (tribe) => tribe.name.toLocaleLowerCase() === tribeName.toLocaleLowerCase(),
+    );
+
+    if (matchingTribe && matchingTribe.id !== selectedTribe?.id) {
+      router.push(`/dashboard?tribe=${encodeURIComponent(matchingTribe.name)}`);
+    }
   }
 
   const usptoLabel = selectedTribe?.uspto_search_url?.includes("tsdr.uspto.gov")
@@ -107,21 +114,24 @@ export default function Dashboard({ tribes, selectedTribe, summary, matches, ses
               </div>
             </div>
             <div className={styles.selectWrap}>
-              <label className={styles.selectLabel} htmlFor="nation">
-                Nation
+              <label className={styles.selectLabel} htmlFor="nation-search">
+                Find a nation
               </label>
-              <select
-                id="nation"
-                className={styles.select}
-                value={selectedTribe?.name ?? ""}
+              <input
+                key={selectedTribe?.id ?? "no-nation"}
+                id="nation-search"
+                className={styles.tribeSearch}
+                type="text"
+                list="tribe-options"
+                defaultValue={selectedTribe?.name ?? ""}
+                placeholder="Type a tribal nation name"
                 onChange={handleTribeChange}
-              >
+              />
+              <datalist id="tribe-options">
                 {sortedTribes.map((t) => (
-                  <option key={t.id} value={t.name}>
-                    {t.name}
-                  </option>
+                  <option key={t.id} value={t.name} />
                 ))}
-              </select>
+              </datalist>
             </div>
           </div>
 
